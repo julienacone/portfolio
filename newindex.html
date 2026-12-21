@@ -157,6 +157,11 @@
         color: var(--accent);
       }
 
+      /* Wrapper around hero card + scroll cue (only styled on mobile) */
+      .landing {
+        display: block;
+      }
+
       /* Mobile-only quick access pills inside the hero card */
       .hero-actions {
         display: none;
@@ -481,16 +486,30 @@
       }
 
       /* Mobile: hide the sticky nav and the portrait, turn the hero
-         into a quick-access card with a scroll cue underneath */
+         into a full-screen quick-access landing card with a scroll cue */
       @media (max-width: 640px) {
         .topbar,
         .portrait {
           display: none;
         }
 
+        /* The landing fills the first screen so "About" starts below the fold */
+        .landing {
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+          min-height: 100svh;
+          padding: 1.25rem 0 0.75rem;
+        }
+
         .hero {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
           text-align: center;
-          margin-top: 1.25rem;
+          margin-top: 0;
           padding: 2rem 1.25rem 1.75rem;
           background: var(--surface);
           border: 1px solid var(--border);
@@ -626,34 +645,37 @@
       </header>
 
       <main id="top" class="wrap">
-        <!-- Hero -->
-        <section class="hero">
-          <h1>Julien Acone</h1>
-          <p class="hero-role">
-            <span class="accent">Digital Designer &amp; Developer</span>
-          </p>
+        <!-- Landing (hero card + scroll cue) -->
+        <div class="landing">
+          <!-- Hero -->
+          <section class="hero">
+            <h1>Julien Acone</h1>
+            <p class="hero-role">
+              <span class="accent">Digital Designer &amp; Developer</span>
+            </p>
 
-          <!-- Quick access (mobile only) -->
-          <div class="hero-actions">
-            <a class="hero-btn" href="mailto:aconejulien@gmail.com">Email</a>
-            <a class="hero-btn" href="index.html">Portfolio</a>
-            <a class="hero-btn" href="https://julienacone.github.io/resume/"
-              >Resume</a
-            >
-          </div>
-        </section>
+            <!-- Quick access (mobile only) -->
+            <div class="hero-actions">
+              <a class="hero-btn" href="mailto:aconejulien@gmail.com">Email</a>
+              <a class="hero-btn" href="index.html">Portfolio</a>
+              <a class="hero-btn" href="https://julienacone.github.io/resume/"
+                >Resume</a
+              >
+            </div>
+          </section>
 
-        <!-- Scroll cue (mobile only, fades out on scroll) -->
-        <button
-          class="scroll-cue"
-          id="scroll-cue"
-          type="button"
-          aria-label="Scroll to portfolio content"
-        >
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-chevron" />
-          </svg>
-        </button>
+          <!-- Scroll cue (mobile only, fades out on scroll) -->
+          <button
+            class="scroll-cue"
+            id="scroll-cue"
+            type="button"
+            aria-label="Scroll to portfolio content"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-chevron" />
+            </svg>
+          </button>
+        </div>
 
         <!-- About -->
         <section class="section" id="about">
