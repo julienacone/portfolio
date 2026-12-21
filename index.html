@@ -5,600 +5,1016 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Julien Acone – Portfolio</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Rajdhani:wght@600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <style>
+      :root {
+        --bg: #08080c;
+        --surface: #101018;
+        --surface-2: #15151f;
+        --border: #1f1f2b;
+        --border-strong: #2b2b3b;
+        --text: #e8e8ee;
+        --muted: #9a9aab;
+        --faint: #6e6e82;
+        --accent: #5eead4;
+        --radius: 14px;
+        --max: 1120px;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
       body {
-        font-family: "Poppins", sans-serif;
-        background: #0f0f1b;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
 
-      h1,
-      h2 {
-        font-family: "Rajdhani", sans-serif;
+      /* Ambient background wash */
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            620px 420px at 50% -12%,
+            rgba(94, 234, 212, 0.1),
+            transparent 70%
+          ),
+          radial-gradient(
+            520px 420px at 100% 105%,
+            rgba(99, 102, 241, 0.08),
+            transparent 70%
+          );
       }
 
-      .neon-glow {
-        transition: all 0.3s ease-in-out;
+      .shell {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
-      .neon-glow:hover {
-        transform: translateY(-6px);
+      .wrap {
+        width: 100%;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      .icon {
+        width: 17px;
+        height: 17px;
+        display: block;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(8, 8, 12, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .clock {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 5rem 0 3.5rem;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+
+      .hero-role {
+        margin: 0.9rem 0 0;
+        font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+        color: var(--muted);
+        max-width: 46ch;
+      }
+
+      .hero-role .accent {
+        color: var(--accent);
+      }
+
+      /* Wrapper around hero card + scroll cue (only styled on mobile) */
+      .landing {
+        display: block;
+      }
+
+      /* Mobile-only quick access pills inside the hero card */
+      .hero-actions {
+        display: none;
+      }
+
+      .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid rgba(94, 234, 212, 0.3);
+        border-radius: 999px;
+        background: rgba(94, 234, 212, 0.1);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s ease, border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .hero-btn:hover,
+      .hero-btn:active {
+        background: rgba(94, 234, 212, 0.18);
+        border-color: rgba(94, 234, 212, 0.6);
+        transform: translateY(-1px);
+      }
+
+      /* Scroll cue (mobile only) */
+      .scroll-cue {
+        display: none;
+      }
+
+      @keyframes cue-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      /* ---------- Sections ---------- */
+      .section {
+        padding-bottom: 4.5rem;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.85rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.9rem;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .section-sub {
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* ---------- About ---------- */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      .about-text p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.78;
+      }
+
+      .about-text strong {
+        color: #f0f0f5;
+        font-weight: 600;
+      }
+
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        padding-bottom: 2px;
+        color: var(--accent);
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease, gap 0.2s ease;
+      }
+
+      .link-arrow:hover {
+        border-color: var(--accent);
+        gap: 0.75rem;
+      }
+
+      .portrait {
+        margin: 0;
+        justify-self: end;
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .portrait img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        filter: grayscale(1) contrast(1.05);
+        transition: filter 0.4s ease, transform 0.4s ease;
+      }
+
+      .portrait:hover img {
+        filter: none;
+        transform: translateY(-3px);
+      }
+
+      /* ---------- Work grid ---------- */
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.25s ease, border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(94, 234, 212, 0.35);
+        box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.95);
+      }
+
+      .card-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: #0d0d14;
+        overflow: hidden;
+      }
+
+      .card-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.92;
+        filter: saturate(0.85);
+        transition: transform 0.5s ease, filter 0.3s ease, opacity 0.3s ease;
+      }
+
+      .card:hover .card-media img {
+        transform: scale(1.04);
+        opacity: 1;
+        filter: saturate(1);
+      }
+
+      .card-links {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.6rem;
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        color: var(--text);
+        background: rgba(10, 10, 16, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition: color 0.2s ease, border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .icon-btn:hover {
+        color: var(--accent);
+        border-color: rgba(94, 234, 212, 0.5);
+        transform: translateY(-1px);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 0.55rem;
+        padding: 1.1rem 1.2rem 1.25rem;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #f2f2f6;
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .card-note {
+        margin: 0;
+        font-size: 0.78rem;
+        font-style: italic;
+        color: var(--faint);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: auto 0 0;
+        padding: 0.5rem 0 0;
+        list-style: none;
+      }
+
+      .tags li {
+        padding: 0.22rem 0.5rem;
+        border: 1px solid rgba(94, 234, 212, 0.3);
+        border-radius: 6px;
+        background: rgba(94, 234, 212, 0.1);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1.6rem 0;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+
+      .footer a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer a:hover {
+        color: var(--accent);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.25rem;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 820px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2.25rem;
+        }
+
+        .portrait {
+          justify-self: start;
+          max-width: 240px;
+        }
+
+        .hero {
+          padding: 3.5rem 0 2.75rem;
+        }
+      }
+
+      /* Mobile: hide the sticky nav and the portrait, show a centered
+         quick-access card with the scroll cue underneath */
+      @media (max-width: 640px) {
+        .topbar,
+        .portrait {
+          display: none;
+        }
+
+        /* The landing fills the first screen; the card and cue are
+           centered as a group instead of the card stretching */
+        .landing {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 1rem;
+          min-height: 100vh;
+          min-height: 100svh;
+          padding: 1.5rem 0;
+        }
+
+        .hero {
+          flex: 0 0 auto;
+          width: 100%;
+          max-width: 420px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          margin: 0 auto;
+          padding: 2.25rem 1.5rem 2rem;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero h1 {
+          font-size: clamp(2.6rem, 11vw, 3.4rem);
+        }
+
+        .hero-role {
+          margin-left: auto;
+          margin-right: auto;
+          max-width: none;
+          font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+        }
+
+        .hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 1.5rem;
+        }
+
+        .scroll-cue {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 auto;
+          margin: 0;
+          padding: 0.75rem;
+          color: var(--accent);
+          background: none;
+          border: 0;
+          border-radius: 999px;
+          cursor: pointer;
+          opacity: 1;
+          transition: opacity 0.3s ease, transform 0.3s ease;
+          animation: cue-bob 1.6s ease-in-out infinite;
+        }
+
+        .scroll-cue .icon {
+          width: 26px;
+          height: 26px;
+        }
+
+        .scroll-cue.is-hidden {
+          opacity: 0;
+          transform: translateY(6px);
+          pointer-events: none;
+          animation: none;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .brand span.brand-name {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        html {
+          scroll-behavior: auto;
+        }
+
+        .card:hover,
+        .portrait:hover img,
+        .card:hover .card-media img {
+          transform: none;
+        }
       }
     </style>
   </head>
 
-  <body class="text-gray-200">
-    <main class="max-w-6xl mx-auto px-6 py-12">
-      <!-- Time Display at Top Center -->
-      <div
-        id="time-zone"
-        class="text-center text-sm mb-3 font-mono opacity-80 text-cyan-400 bg-gray-900 bg-opacity-70 px-4 py-1 pointer-events-none select-none w-fit mx-auto min-w-[180px]"
-      >
-        Loading time...
-      </div>
+  <body>
+    <!-- Icon sprite -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.612-4.042-1.612-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.47-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.984-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.796 24 17.3 24 12c0-6.627-5.373-12-12-12z"
+        />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 12h14M12 5l7 7-7 7"
+        />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 9l6 6 6-6"
+        />
+      </symbol>
+    </svg>
+
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a href="#top" class="brand">
+            <span class="brand-name">Julien Acone</span>
+          </a>
+          <div id="time-zone" class="clock">Loading time…</div>
         </div>
-      </div>
-
-      <!-- Spacer -->
-      <div class="h-6" aria-hidden="true"></div>
-
-      <!-- About Me Section -->
-      <section class="mb-12">
-        <div
-          class="flex flex-col md:flex-row items-center md:items-start gap-10"
-        >
-          <!-- Text Content -->
-          <div class="md:w-1/2 text-left">
-            <h2 class="text-3xl font-bold text-cyan-400 mb-4">About Me</h2>
-            <p class="text-gray-400 text-md leading-relaxed">
-              I'm Julien Acone, a
-              <strong class="text-gray-300">Digital Designer &amp; Developer</strong>
-              based in Paris, France. I enjoy working at the intersection of
-              design and technology, creating digital products and interactive
-              experiences that balance usability, functionality and visual
-              appeal.
-            </p>
-            <p class="text-gray-400 text-md mt-4">
-              With a degree in Creative Arts and a background in software
-              development, I've worked across UI/UX design, SaaS platforms,
-              e-commerce and 3D animation.
-            </p>
-            <p class="text-gray-400 text-md mt-4">
-              My experience ranges from designing user flows and building web
-              applications to developing real-time interactive projects using
-              technologies like React, Next.js, Python, Godot and Blender.
-            </p>
-            <p class="text-gray-400 text-md mt-4">
-              I'm always interested in exploring new ideas and finding creative
-              ways to bring them to life.
-            </p>
-            <p class="text-gray-400 text-md mt-4">
-              <a
-                href="https://julienacone.github.io/resume/"
-                class="inline-flex items-center gap-1 text-md text-cyan-300 hover:underline font-semibold group"
-              >
-                <span class="text-gray-200 font-light">
-                  View my
-                  <strong class="text-gray-200 font-light">resume</strong>
-                </span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-4 h-4 transform transition-transform duration-200 group-hover:scale-125"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </p>
-          </div>
-
-          <!-- Image -->
-          <div class="md:w-1/2 flex justify-center">
-            <img
-              src="me.jpg"
-              alt="Julien Acone"
-              class="rounded-xl shadow-lg object-cover w-4/4 max-w-[280px]"
-            />
-          </div>
-        </div>
-
-      <!-- SPACER -->
-        <div class="h-6" aria-hidden="true"></div>
-        
-      </section>
-      <!-- Header -->
-      <header class="mb-8">
-        <h1 class="text-3xl font-bold text-cyan-400 mb-2">
-          Selected Work
-        </h1>
-        <p class="text-gray-400 text-md leading-relaxed">
-          A selection of software, interactive design, and 3D work.
-        </p>
       </header>
 
-      <!-- Projects Section -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        <!-- Card 1 -->
-        <div
-          class="order-1 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icons -->
-          <div class="relative">
-            <img
-              src="proj_1.png"
-              alt="Pugtatoes Screenshot"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577
-            0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.612-4.042-1.612-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729
-            1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93
-            0-1.31.47-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.984-.399
-            3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.655 1.653.243 2.873.12
-            3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48
-            5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015
-            3.286 0 .32.216.694.825.576C20.565 21.796 24 17.3 24
-            12c0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-              </a>
-
-              <!-- External Link Icon -->
-              <a
-                href="https://pugtatoes-app.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Visit Live Site"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Content below image -->
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-             Digital Storefront
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              Built with Next.js, styled using HTML/CSS, and powered by Stripe
-              and Strapi for seamless payments and dynamic content management.
+      <main id="top" class="wrap">
+        <!-- Landing (hero card + scroll cue) -->
+        <div class="landing">
+          <!-- Hero -->
+          <section class="hero">
+            <h1>Julien Acone</h1>
+            <p class="hero-role">
+              <span class="accent">Digital Designer &amp; Developer</span>
             </p>
-            <p class="text-xs text-gray-500 mt-2 italic">
-              Note: Hosted on a free tier — please allow a few seconds for the
-              project to load.
-            </p>
-            <div class="mt-auto"></div>
-          </div>
-          <div class="flex gap-2 p-4">
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Next.js</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >CSS</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Strapi</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Stripe</span
-            >
-          </div>
-        </div>
 
-        <!-- Card 2 -->
-        <div
-          class="order-4 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icon -->
-          <div class="relative">
-            <img
-              src="proj_20.png"
-              alt="Interactive Experience Screenshot"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-              <!-- External Link Icon -->
-              <a
-                href="https://www.youtube.com/watch?v=J50FYPmIFsQ"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Watch on YouTube"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-              Experimental Interactive Experience
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              An experimental interactive experience built with Godot and
-              GDScript, featuring retro ASCII-inspired shaders, eerie
-              atmospheric design, and stylized 3D assets crafted in Blender.
-            </p>
-            <div class="mt-auto"></div>
-          </div>
-          <div class="flex gap-2 p-4">
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Godot</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >GDScript</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Blender</span
-            >
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div
-          class="order-3 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icon -->
-          <div class="relative">
-            <img
-              src="proj_4.png"
-              alt="Animations Showcase Screenshot"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-              <!-- External Link Icon -->
-              <a
-                href="https://artstation.com/jaconeart"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View on ArtStation"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-              Animations Showcase
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              A diverse 3D animation portfolio blending stop-motion-inspired
-              pieces, hard-surface modeling, and hybrid styles crafted in
-              Blender.
-            </p>
-          </div>
-          <div class="flex gap-2 p-4">
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Adobe Suite</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Blender</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Substance</span
-            >
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div
-          class="order-6 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icon -->
-          <div class="relative">
-            <img
-              src="proj_5.png"
-              alt="DDOS Sniffer Screenshot"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-              <!-- GitHub Icon -->
-              <a
-                href="https://github.com/julienacone/ddos_sniffer"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View on GitHub"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577
-            0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.612-4.042-1.612-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729
-            1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93
-            0-1.31.47-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.984-.399
-            3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.655 1.653.243 2.873.12
-            3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48
-            5.92.43.37.823 1.102.823 2.222 0 1.604-.015 2.896-.015
-            3.286 0 .32.216.694.825.576C20.565 21.796 24 17.3 24
-            12c0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-              DDOS Sniffer
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              A lightweight Bash script using tshark to detect potential SYN
-              flood attacks on Raspberry Pi OS Lite.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 p-4">
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Bash</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >tshark</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Linux</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Raspberry Pi</span
-            >
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div
-          class="order-5 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icons -->
-          <div class="relative">
-            <img
-              src="proj_3.gif"
-              alt="Python LLM in Godot Screenshot"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-              <!-- GitHub Icon -->
-              <a
-                href="https://github.com/julienacone/godot_chat_to_an_npc"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View on GitHub"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 
-            8.205 11.387.6.113.82-.258.82-.577 
-            0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.612-4.042-1.612 
-            -.546-1.387-1.333-1.757-1.333-1.757 
-            -1.09-.745.083-.729.083-.729 
-            1.205.085 1.84 1.237 1.84 1.237 
-            1.07 1.835 2.807 1.305 3.492.997 
-            .108-.776.418-1.305.762-1.605 
-            -2.665-.305-5.467-1.332-5.467-5.93 
-            0-1.31.47-2.38 1.236-3.22 
-            -.124-.303-.536-1.523.117-3.176 
-            0 0 1.008-.322 3.3 1.23 
-            .957-.266 1.984-.399 3.003-.404 
-            1.02.005 2.047.138 3.006.404 
-            2.29-1.552 3.296-1.23 3.296-1.23 
-            .655 1.653.243 2.873.12 3.176 
-            .77.84 1.235 1.91 1.235 3.22 
-            0 4.61-2.807 5.624-5.48 5.92 
-            .43.37.823 1.102.823 2.222 
-            0 1.604-.015 2.896-.015 3.286 
-            0 .32.216.694.825.576 
-            C20.565 21.796 24 17.3 24 12 
-            c0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-              </a>
-
-              <!-- External Link Icon -->
-              <a
-                href="https://www.youtube.com/watch?v=0uTIaKxqDhA"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Watch on YouTube"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-              Local LLM in Godot 4 – Chat with an NPC
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              Connects Godot to a local Python-based Large Language Model that roleplays as a wizard.
-              Player input is written to a file, processed by the model, and the
-              wizard’s quirky response is returned.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 p-4">
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Godot</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >GDScript</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >Python</span
-            >
-            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-              >DeepseekAI</span
-            >
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div
-          class="order-2 flex flex-col h-full bg-gray-800 rounded-xl neon-glow overflow-hidden hover:ring-2 hover:ring-cyan-400 transition"
-        >
-          <!-- Image with overlayed icon -->
-          <div class="relative">
-            <img
-              src="designsystemsaas.png"
-              alt="SaaS Design System"
-              class="h-60 w-full object-cover bg-gray-700 opacity-90"
-            />
-            <div class="absolute top-2 right-2 flex gap-2">
-              <!-- External Link Icon -->
-              <a
-                href="https://www.figma.com/design/HT06qkhBcn4mZ7Al7hqR08/SaaS-Design-System---Poppins-Inter?node-id=1-13&t=TcIkbSZbzdaAsrnF-1"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View in Figma"
-                class="text-white hover:text-cyan-400 bg-gray-900 p-2 rounded-full"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M14 3h7m0 0v7m0-7L10 14M5 5v14h14v-7"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col">
-            <h2
-              class="text-lg font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
-            >
-              SaaS Design System
-            </h2>
-            <p class="text-sm text-gray-400 mt-1">
-              Developed a clean and consistent SaaS design system using Poppins and Inter. Making complex sustainability data easier for
-              supermarket and supplier teams to access, understand and use.
-            </p>
-          </div>
-            <div class="flex gap-2 p-4">
-              <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs"
-                >Figma</span
+            <!-- Quick access (mobile only) -->
+            <div class="hero-actions">
+              <a class="hero-btn" href="mailto:aconejulien@gmail.com">Email</a>
+              <a class="hero-btn" href="index.html">Portfolio</a>
+              <a class="hero-btn" href="https://julienacone.github.io/resume/"
+                >Resume</a
               >
             </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Footer -->
-      <footer
-        class="mt-20 pt-10 border-t border-gray-700 text-center text-sm text-gray-500 space-y-2"
-      >
-        <p>v1</p>
-        <p>© 2025 Julien Acone. All rights reserved.</p>
-        <div class="flex justify-center gap-x-6 flex-wrap">
-          <a
-            href="mailto:aconejulien@gmail.com"
-            class="text-cyan-300 hover:underline"
-            >aconejulien@gmail.com</a
+          <!-- Scroll cue (mobile only, fades out on scroll) -->
+          <button
+            class="scroll-cue"
+            id="scroll-cue"
+            type="button"
+            aria-label="Scroll to portfolio content"
           >
-          <a
-            href="https://julienacone.github.io/resume/"
-            class="text-cyan-300 hover:underline"
-            >Resume</a
-          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-chevron" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- About -->
+        <section class="section" id="about">
+          <div class="section-head">
+            <h2>About</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                I'm Julien Acone, a
+                <strong>Digital Designer &amp; Developer</strong> based in Paris,
+                France. I enjoy working at the intersection of design and
+                technology, creating digital products and interactive
+                experiences that balance usability, functionality and visual
+                appeal.
+              </p>
+              <p>
+                With a degree in Creative Arts and a background in software
+                development, I've worked across UI/UX design, SaaS platforms,
+                e-commerce and 3D animation.
+              </p>
+              <p>
+                My experience ranges from designing user flows and building web
+                applications to developing real-time interactive projects using
+                technologies like React, Next.js, Python, Godot and Blender.
+              </p>
+              <p>
+                I'm always interested in exploring new ideas and finding
+                creative ways to bring them to life.
+              </p>
+              <a
+                href="https://julienacone.github.io/resume/"
+                class="link-arrow"
+              >
+                View my resume
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </a>
+            </div>
+
+            <figure class="portrait">
+              <img
+                src="me.jpg"
+                alt="Julien Acone"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Selected Work -->
+        <section class="section" id="work">
+          <div class="section-head">
+            <h2>Selected Work</h2>
+          </div>
+
+          <div class="grid">
+            <!-- Digital Storefront -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="proj_1.png"
+                  alt="Pugtatoes Screenshot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://pugtatoes-app.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Visit Live Site"
+                    aria-label="Visit Digital Storefront live site"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Digital Storefront</h3>
+                <p class="card-desc">
+                  Built with Next.js, styled using HTML/CSS, and powered by
+                  Stripe and Strapi for seamless payments and dynamic content
+                  management.
+                </p>
+                <p class="card-note">
+                  Note: Hosted on a free tier — please allow a few seconds for
+                  the project to load.
+                </p>
+                <ul class="tags">
+                  <li>Next.js</li>
+                  <li>CSS</li>
+                  <li>Strapi</li>
+                  <li>Stripe</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- SaaS Design System -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="designsystemsaas.png"
+                  alt="SaaS Design System"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://www.figma.com/design/HT06qkhBcn4mZ7Al7hqR08/SaaS-Design-System---Poppins-Inter?node-id=1-13&t=TcIkbSZbzdaAsrnF-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View in Figma"
+                    aria-label="View SaaS Design System in Figma"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">SaaS Design System</h3>
+                <p class="card-desc">
+                  Developed a clean and consistent SaaS design system using
+                  Poppins and Inter. Making complex sustainability data easier
+                  for supermarket and supplier teams to access, understand and
+                  use.
+                </p>
+                <ul class="tags">
+                  <li>UI / UX</li>
+                  <li>Figma</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Animations Showcase -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="proj_4.png"
+                  alt="Animations Showcase Screenshot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://artstation.com/jaconeart"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View on ArtStation"
+                    aria-label="View Animations Showcase on ArtStation"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Animations Showcase</h3>
+                <p class="card-desc">
+                  A diverse 3D animation portfolio blending
+                  stop-motion-inspired pieces, hard-surface modeling, and hybrid
+                  styles crafted in Blender.
+                </p>
+                <ul class="tags">
+                  <li>Adobe Suite</li>
+                  <li>Blender</li>
+                  <li>Substance</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Experimental Interactive Experience -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="proj_20.png"
+                  alt="Interactive Experience Screenshot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://www.youtube.com/watch?v=J50FYPmIFsQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Watch on YouTube"
+                    aria-label="Watch Experimental Interactive Experience on YouTube"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Experimental Interactive Experience</h3>
+                <p class="card-desc">
+                  An experimental interactive experience built with Godot and
+                  GDScript, featuring retro ASCII-inspired shaders, eerie
+                  atmospheric design, and stylized 3D assets crafted in Blender.
+                </p>
+                <ul class="tags">
+                  <li>Godot</li>
+                  <li>GDScript</li>
+                  <li>Blender</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Local LLM in Godot -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="proj_3.gif"
+                  alt="Python LLM in Godot Screenshot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://github.com/julienacone/godot_chat_to_an_npc"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View on GitHub"
+                    aria-label="View Local LLM in Godot on GitHub"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg>
+                  </a>
+                  <a
+                    class="icon-btn"
+                    href="https://www.youtube.com/watch?v=0uTIaKxqDhA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Watch on YouTube"
+                    aria-label="Watch Local LLM in Godot demo on YouTube"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-external" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Local LLM in Godot 4 – Chat with an NPC
+                </h3>
+                <p class="card-desc">
+                  Connects Godot to a local Python-based Large Language Model
+                  that roleplays as a wizard. Player input is written to a file,
+                  processed by the model, and the wizard’s quirky response is
+                  returned.
+                </p>
+                <ul class="tags">
+                  <li>Godot</li>
+                  <li>GDScript</li>
+                  <li>Python</li>
+                  <li>DeepseekAI</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- DDOS Sniffer -->
+            <article class="card">
+              <div class="card-media">
+                <img
+                  src="proj_5.png"
+                  alt="DDOS Sniffer Screenshot"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="card-links">
+                  <a
+                    class="icon-btn"
+                    href="https://github.com/julienacone/ddos_sniffer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View on GitHub"
+                    aria-label="View DDOS Sniffer on GitHub"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-github" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">DDOS Sniffer</h3>
+                <p class="card-desc">
+                  A lightweight Bash script using tshark to detect potential SYN
+                  flood attacks on Raspberry Pi OS Lite.
+                </p>
+                <ul class="tags">
+                  <li>Bash</li>
+                  <li>tshark</li>
+                  <li>Linux</li>
+                  <li>Raspberry Pi</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-inner">
+          <span class="footer-links">
+            <a href="mailto:aconejulien@gmail.com">aconejulien@gmail.com</a>
+            <a href="https://julienacone.github.io/resume/">Resume</a>
+          </span>
+          <span class="footer-meta">
+            <span>© 2027 Julien Acone</span>
+            <span>v2</span>
+          </span>
         </div>
       </footer>
-    </main>
+    </div>
 
     <script>
       function updateTime() {
@@ -611,12 +1027,33 @@
         const timeString = new Intl.DateTimeFormat("en-GB", options).format(
           new Date()
         );
-        const display = `TIMEZONE – CEST ${timeString}`;
-        document.getElementById("time-zone").textContent = display;
+        document.getElementById("time-zone").textContent = `CEST ${timeString}`;
       }
 
       updateTime();
       setInterval(updateTime, 1000);
+
+      // Mobile scroll cue: fade out once the reader starts scrolling
+      (function () {
+        const cue = document.getElementById("scroll-cue");
+        if (!cue) return;
+
+        function updateCue() {
+          const hidden = window.scrollY > 40;
+          cue.classList.toggle("is-hidden", hidden);
+          cue.tabIndex = hidden ? -1 : 0;
+        }
+
+        updateCue();
+        window.addEventListener("scroll", updateCue, { passive: true });
+
+        cue.addEventListener("click", function () {
+          const target = document.getElementById("about");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      })();
     </script>
   </body>
 </html>
