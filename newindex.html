@@ -157,6 +157,53 @@
         color: var(--accent);
       }
 
+      /* Mobile-only quick access pills inside the hero card */
+      .hero-actions {
+        display: none;
+      }
+
+      .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid rgba(94, 234, 212, 0.3);
+        border-radius: 999px;
+        background: rgba(94, 234, 212, 0.1);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s ease, border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .hero-btn:hover,
+      .hero-btn:active {
+        background: rgba(94, 234, 212, 0.18);
+        border-color: rgba(94, 234, 212, 0.6);
+        transform: translateY(-1px);
+      }
+
+      /* Scroll cue (mobile only) */
+      .scroll-cue {
+        display: none;
+      }
+
+      @keyframes cue-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
       /* ---------- Sections ---------- */
       .section {
         padding-bottom: 4.5rem;
@@ -433,8 +480,8 @@
         }
       }
 
-      /* Mobile: hide the sticky nav and the portrait,
-         and center + enlarge the hero heading */
+      /* Mobile: hide the sticky nav and the portrait, turn the hero
+         into a quick-access card with a scroll cue underneath */
       @media (max-width: 640px) {
         .topbar,
         .portrait {
@@ -443,6 +490,12 @@
 
         .hero {
           text-align: center;
+          margin-top: 1.25rem;
+          padding: 2rem 1.25rem 1.75rem;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
         }
 
         .hero h1 {
@@ -454,6 +507,41 @@
           margin-right: auto;
           max-width: none;
           font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+        }
+
+        .hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 1.5rem;
+        }
+
+        .scroll-cue {
+          display: grid;
+          place-items: center;
+          width: 100%;
+          margin: 1.25rem 0 0.5rem;
+          padding: 0.5rem 0;
+          color: var(--accent);
+          background: none;
+          border: 0;
+          cursor: pointer;
+          opacity: 1;
+          transition: opacity 0.3s ease, transform 0.3s ease;
+          animation: cue-bob 1.6s ease-in-out infinite;
+        }
+
+        .scroll-cue .icon {
+          width: 26px;
+          height: 26px;
+        }
+
+        .scroll-cue.is-hidden {
+          opacity: 0;
+          transform: translateY(6px);
+          pointer-events: none;
+          animation: none;
         }
       }
 
@@ -513,6 +601,16 @@
           d="M5 12h14M12 5l7 7-7 7"
         />
       </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 9l6 6 6-6"
+        />
+      </symbol>
     </svg>
 
     <div class="bg-glow" aria-hidden="true"></div>
@@ -534,7 +632,28 @@
           <p class="hero-role">
             <span class="accent">Digital Designer &amp; Developer</span>
           </p>
+
+          <!-- Quick access (mobile only) -->
+          <div class="hero-actions">
+            <a class="hero-btn" href="mailto:aconejulien@gmail.com">Email</a>
+            <a class="hero-btn" href="index.html">Portfolio</a>
+            <a class="hero-btn" href="https://julienacone.github.io/resume/"
+              >Resume</a
+            >
+          </div>
         </section>
+
+        <!-- Scroll cue (mobile only, fades out on scroll) -->
+        <button
+          class="scroll-cue"
+          id="scroll-cue"
+          type="button"
+          aria-label="Scroll to portfolio content"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-chevron" />
+          </svg>
+        </button>
 
         <!-- About -->
         <section class="section" id="about">
@@ -897,6 +1016,28 @@
 
       updateTime();
       setInterval(updateTime, 1000);
+
+      // Mobile scroll cue: fade out once the reader starts scrolling
+      (function () {
+        const cue = document.getElementById("scroll-cue");
+        if (!cue) return;
+
+        function updateCue() {
+          const hidden = window.scrollY > 40;
+          cue.classList.toggle("is-hidden", hidden);
+          cue.tabIndex = hidden ? -1 : 0;
+        }
+
+        updateCue();
+        window.addEventListener("scroll", updateCue, { passive: true });
+
+        cue.addEventListener("click", function () {
+          const target = document.getElementById("about");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      })();
     </script>
   </body>
 </html>
